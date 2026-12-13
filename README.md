@@ -9,7 +9,7 @@ my Claude Code skills, written after reading every prompt i'd sent Claude for a 
 | skill | what it does |
 |---|---|
 | `/progress` | checks every ticket in your spec files against real branches, PRs and tests. verdict first, one recommended next ticket |
-| `/ship` | trims comments in the diff, runs what CI runs, conventional branch, one-line commit, PR, full URLs |
+| `/prep-pr` | trims comments in the diff, runs what CI runs, conventional branch, one-line commit, PR, full URLs |
 | `/audit` | read-only review. findings with `file:line`, tagged verified or unverified |
 | `/longrun` | for anything over ~2 min: estimate first, run in background, retry, notify when done. numbers tagged measured or estimated |
 | `/short` | tickets, messages, weekly updates. short, no AI voice |

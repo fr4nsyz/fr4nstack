@@ -25,7 +25,7 @@ Rules:
 - Suggest only; I invoke it.
 - Skip it when there's no clear next step, the match is weak, or I just ran that skill.
 - Don't repeat the same suggestion in a session unless the state has changed.
-- If I did something by hand that a skill covers, the `Next:` line can point that out ("next time, /ship does this").
+- If I did something by hand that a skill covers, the `Next:` line can point that out ("next time, /prep-pr does this").
 
 Typical flow, suggest the next skill when its stage is reached:
 - resuming earlier work -> `/recall` or `/progress`
@@ -39,7 +39,7 @@ Typical flow, suggest the next skill when its stage is reached:
 - about to run something >2 min -> `/longrun`
 - bug with a cheap test path, before fixing -> `/tdd`
 - implementation done -> `/audit`; risky or prod-facing change -> `/blast-radius`
-- audit clean, ready for review -> `/ship`
+- audit clean, ready for review -> `/prep-pr`
 - needs a staging check -> `/stage`; repo has no `verify-*` skill -> `/create-verification-skill`
 - PR up, need to tell someone -> `/short msg`
 - long auto run finished, or I'll have to explain it -> `/teach`
@@ -48,7 +48,7 @@ Typical flow, suggest the next skill when its stage is reached:
 Phrases from me that mean a skill fits:
 - "status", "where are we", "which tickets are done" -> `/progress`
 - "how's it going", "how long", polling a running job; or before starting anything >2 min -> `/longrun`
-- making a PR/commit, then correcting comments, commit msg, PR body, links -> `/ship`
+- making a PR/commit, then correcting comments, commit msg, PR body, links -> `/prep-pr`
 - "review this", "is this fix proper", "is it in a good state" -> `/audit`
 - "will this break", "risk of breaking changes", "cause issues in prod" -> `/blast-radius`
 - "are you sure", wanting a second opinion on a change -> `/interrogate`

@@ -14,4 +14,4 @@ argument-hint: "[vuln list or report]"
 3. **Verify.** Install clean, build, typecheck, run tests. Show lockfile diff size; explain if it's large.
 4. **Risk call.** For each major bump, read the changelog for breaking changes and grep the codebase for affected APIs. Verdict per package: low / medium / high risk.
 5. **Manual test list.** Map each bumped package to the user-facing features that use it (grep imports). Output what to click through, e.g. "socket.io-client bump -> test live chat connect/reconnect".
-6. Hand off to `/ship` if the user wants a PR.
+6. Hand off to `/prep-pr` if the user wants a PR.
