@@ -1,6 +1,6 @@
 ---
 name: cmake
-description: CMake build system skill for C/C++ projects. Use when writing or refactoring CMakeLists.txt, configuring out-of-source builds, selecting generators (Ninja, Make, VS), managing targets and dependencies with target_link_libraries, integrating external packages via find_package or FetchContent, enabling sanitizers, setting up toolchain files for cross-compilation, or exporting CMake packages. Activates on queries about CMakeLists.txt, cmake configure errors, target properties, install rules, CPack, or CMake presets.
+description: CMake build system skill for C/C++ projects. Use when starting a new C/C++ project, writing or refactoring CMakeLists.txt, configuring out-of-source builds, selecting generators (Ninja, Make, VS), managing targets and dependencies with target_link_libraries, integrating external packages via find_package or FetchContent, enabling sanitizers, setting up toolchain files for cross-compilation, or exporting CMake packages. Activates on queries about CMakeLists.txt, cmake configure errors, target properties, install rules, CPack, or CMake presets.
 ---
 
 <!-- Vendored from mohitmishra786/low-level-dev-skills@bdc5847 and modified by fr4nsyz. See THIRD_PARTY.md. -->
@@ -39,6 +39,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)   # clangd needs this
 
 add_executable(myapp
     src/main.c
@@ -48,6 +49,15 @@ add_executable(myapp
 target_include_directories(myapp PRIVATE include)
 target_compile_options(myapp PRIVATE -Wall -Wextra)
 ```
+
+For a new project, also write `.clangd` at the repo root pointing at the build dir that holds `compile_commands.json` (`build/debug` with the presets in section 9). Without it clangd guesses flags, misses the `-std` and include paths, and the editor shows false errors.
+
+```yaml
+CompileFlags:
+  CompilationDatabase: build/debug
+```
+
+Done only when, after configuring, `clangd --check=<one source file>` reports `All checks completed, 0 errors`.
 
 ### 3. Static / shared libraries
 
